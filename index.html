@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History &amp; Evolution The Complication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-dial {
+    position: absolute;
+    right: -18vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 74vw;
+    max-width: 980px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    opacity: 0.9;
+  }
+
+  .hero-dial::before {
+    content: "";
+    position: absolute;
+    inset: 60px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+
+  .hero-dial .tick {
+    position: absolute;
+    left: 50%; top: 6px;
+    width: 1px; height: 22px;
+    background: var(--ivory-dim);
+    transform-origin: 50% calc(50vw - 6px);
+  }
+
+  .hero-dial .hand {
+    position: absolute;
+    left: 50%; top: 50%;
+    background: var(--gold);
+    transform-origin: 0% 50%;
+    border-radius: 2px;
+  }
+
+  .hand-hour   { width: 26%; height: 3px; animation: sweep-hour 48s linear infinite; }
+  .hand-minute { width: 36%; height: 2px; background: var(--ivory); animation: sweep-min 8s linear infinite; }
+
+  @keyframes sweep-hour { from { transform: rotate(-40deg); } to { transform: rotate(320deg); } }
+  @keyframes sweep-min  { from { transform: rotate(0deg); }   to { transform: rotate(360deg); } }
+
+  .hero-dial .center-pin {
+    position: absolute; left: 50%; top: 50%;
+    width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    border-radius: 50%; background: var(--gold-bright);
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+    padding: 140px 0;
+  }
+
+  .hero-copy .eyebrow { display: block; margin-bottom: 22px; }
+
+  .hero-copy h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-copy h1 em {
+    font-style: italic;
+    color: var(--gold-bright);
+  }
+
+  .hero-copy p {
+    margin-top: 26px;
+    font-size: 17px;
+    color: var(--ivory-dim);
+    max-width: 480px;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px; left: 32px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steel);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-scroll .line {
+    width: 40px; height: 1px; background: var(--steel);
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline {
+    position: relative;
+    padding-left: 4px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 120px;
+    top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  .era {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .era:first-child { border-top: none; }
+
+  .era-year {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    position: relative;
+    padding-top: 4px;
+  }
+
+  .era-year::before {
+    content: "";
+    position: absolute;
+    right: -45px;
+    top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid var(--gold);
+  }
+
+  .era-body h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .era-body p {
+    color: var(--ivory-dim);
+    font-size: 15.5px;
+    max-width: 640px;
+  }
+
+  .era-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--patina);
+    border: 1px solid var(--patina);
+    padding: 5px 10px;
+  }
+
+  @media (max-width: 720px) {
+    .hero-dial { right: -46vw; width: 100vw; }
+    .timeline::before { left: 0; }
+    .era { grid-template-columns: 1fr; gap: 10px; }
+    .era-year::before { display: none; }
+  }
+
+  /* ---------- PULL QUOTE ---------- */
+  .pull {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 90px 0;
+    text-align: center;
+  }
+
+  .pull blockquote {
+    margin: 0 auto;
+    max-width: 780px;
+    font-family: var(--display);
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--ivory);
+  }
+
+  .pull cite {
+    display: block;
+    margin-top: 24px;
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand-mark" href="index.html"><span class="dot"></span> The Complication</a>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">History</a></li>
+      <li><a href="brands.html">Brands</a></li>
+      <li><a href="studio.html">Design Studio</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-dial" aria-hidden="true">
+    <div class="hand hand-hour"></div>
+    <div class="hand hand-minute"></div>
+    <div class="center-pin"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">History &amp; Evolution</span>
+      <h1>Five centuries of learning to <em>hold time still.</em></h1>
+      <p>From the first spring driven clocks of the 1500s to the tourbillons of today, the wristwatch is a record of how precisely humanity has insisted on knowing the moment it's in.</p>
+    </div>
+  </div>
+  <div class="hero-scroll"><span class="line"></span> Scroll to trace the lineage</div>
+</header>
+
+<main>
+  <section class="section wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Lineage</span>
+      <h2>A timeline of mechanical ambition</h2>
+      <p>Each era below solved a specific problem portability, accuracy, resilience, identity and in doing so, redefined what a watch was for.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="era">
+        <div class="era-year">1510</div>
+        <div class="era-body">
+          <h3>The Spring Takes Over</h3>
+          <p>Nuremberg locksmith Peter Henlein builds portable spring-driven clocks small enough to wear, though accurate to only a few hours a day. These "Nuremberg eggs" replace falling weights with a coiled mainspring, the invention that makes personal timekeeping possible at all.</p>
+          <span class="era-tag">Mainspring</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1675</div>
+        <div class="era-body">
+          <h3>The Balance Spring</h3>
+          <p>Christiaan Huygens introduces the balance spring, giving watches a regular oscillator for the first time. Accuracy jumps from hours of daily error to minutes the moment watches stop being jewelry that vaguely gestures at time and start being instruments.</p>
+          <span class="era-tag">Precision</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1755–1810</div>
+        <div class="era-body">
+          <h3>Complications Enter the Vocabulary</h3>
+          <p>Abraham Louis Breguet develops the tourbillon to counteract gravity's pull on accuracy, alongside the perpetual calendar and the self-winding movement. Watchmaking shifts from a craft of function to a craft of complication solving problems no one had asked to have solved.</p>
+          <span class="era-tag">Tourbillon</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1904</div>
+        <div class="era-body">
+          <h3>Off the Chain, Onto the Wrist</h3>
+          <p>Louis Cartier designs the Santos for aviator Alberto Santos Dumont, who needed to check the time without releasing the controls of his aircraft. The pocket watch's dominance ends; the wristwatch stops being considered feminine or impractical for serious use.</p>
+          <span class="era-tag">Wristwatch</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1926–1953</div>
+        <div class="era-body">
+          <h3>Built to Survive the World</h3>
+          <p>Rolex's Oyster case brings waterproofing; Blancpain's Fifty Fathoms and Rolex's Submariner answer the needs of military divers. The watch becomes tool as much as ornament rated for depth, pressure, and abuse rather than kept safe in a vest pocket.</p>
+          <span class="era-tag">Tool Watch</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1969</div>
+        <div class="era-body">
+          <h3>The Automatic Chronograph</h3>
+          <p>Several manufacturers — Zenith, and a consortium including Heuer and Breitling — race to release the first self winding chronograph, merging two of watchmaking's hardest engineering problems into one movement. Zenith's El Primero remains renowned for its accuracy.</p>
+          <span class="era-tag">Chronograph</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1969–1978</div>
+        <div class="era-body">
+          <h3>The Quartz Crisis</h3>
+          <p>Seiko's Astron introduces quartz timekeeping, accurate to seconds a month at a fraction of the cost. Swiss mechanical manufacturing nearly collapses; two-thirds of the industry's jobs disappear within a decade. Quartz wins on accuracy mechanical watchmaking has to find another reason to exist.</p>
+          <span class="era-tag">Quartz</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1980s–Today</div>
+        <div class="era-body">
+          <h3>Mechanical as Meaning</h3>
+          <p>Nicolas Hayek's Swatch Group stabilizes the industry with affordable quartz, freeing high horology to reposition mechanical movements as heritage, craft, and status rather than pure function. What began as the only way to tell time becomes a deliberate, unnecessary choice which is precisely the appeal.</p>
+          <span class="era-tag">Haute Horlogerie</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pull">
+    <div class="wrap">
+      <blockquote>
+        "You never actually own a watch. You merely look after it for the next generation."
+        <cite>— A watchmaker's maxim, popularized mid‑20th century</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <span class="eyebrow">Where This Leads</span>
+      <h2>From lineage to the houses that carry it</h2>
+      <p>Every era above still lives inside a handful of manufacturers today. See who makes what, and the watches that defined them.</p>
+    </div>
+    <a class="btn solid" href="brands.html">Explore the Brands →</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>The Complication a study of luxury watchmaking.</p>
+    <div class="foot-links">
+      <a href="index.html">History</a>
+      <a href="brands.html">Brands</a>
+      <a href="studio.html">Design Studio</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

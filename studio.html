@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Studio — The Complication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-hero {
+    padding: 100px 0 50px;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-hero h1 {
+    font-size: clamp(36px, 5vw, 54px);
+    max-width: 720px;
+    line-height: 1.14;
+    margin-top: 16px;
+  }
+  .page-hero p {
+    margin-top: 20px;
+    max-width: 560px;
+    color: var(--ivory-dim);
+    font-size: 16px;
+  }
+
+  .studio {
+    display: grid;
+    grid-template-columns: 220px 1fr 260px;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin: 60px 0 40px;
+  }
+
+  @media (max-width: 980px) {
+    .studio { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--ink);
+    padding: 26px 22px;
+  }
+
+  .panel h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 18px;
+  }
+
+  /* --- tool panel --- */
+  .tool-group { margin-bottom: 28px; }
+
+  .tool-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--ivory-dim);
+    font-family: var(--body);
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+
+  .tool-btn:hover { color: var(--ivory); background: var(--ink-2); }
+
+  .tool-btn.active {
+    color: var(--gold-bright);
+    border-color: var(--gold);
+    background: rgba(180, 146, 79, 0.08);
+  }
+
+  .tool-btn .glyph {
+    font-family: var(--mono);
+    font-size: 12px;
+    width: 18px;
+    text-align: center;
+    color: var(--gold);
+  }
+
+  .swatches {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .swatch {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+  }
+  .swatch.active { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+
+  .range-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .range-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--gold);
+  }
+
+  .range-row span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--steel);
+    width: 24px;
+    text-align: right;
+  }
+
+  .util-btn {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 8px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ivory-dim);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .util-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+  /* --- canvas panel --- */
+  .canvas-panel {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .canvas-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .canvas-toolbar .eyebrow { margin: 0; }
+
+  .canvas-actions { display: flex; gap: 8px; }
+
+  .icon-btn {
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ivory-dim);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+  .canvas-frame {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(circle at center, rgba(239,233,220,0.035) 0, rgba(239,233,220,0.035) 1px, transparent 1px) 0 0/24px 24px,
+      var(--ink-2);
+    flex: 1;
+    min-height: 480px;
+  }
+
+  #watchCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .canvas-hint {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--steel);
+  }
+
+  /* --- notes panel --- */
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 8px;
+  }
+
+  .field input[type="text"],
+  .field textarea {
+    width: 100%;
+    background: var(--ink-2);
+    border: 1px solid var(--line-strong);
+    color: var(--ivory);
+    font-family: var(--body);
+    font-size: 13.5px;
+    padding: 10px 12px;
+    resize: vertical;
+  }
+
+  .field input[type="text"]:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  .concept-list {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  .concept-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid var(--line);
+    padding: 8px;
+  }
+
+  .concept-item img {
+    width: 44px; height: 44px;
+    object-fit: cover;
+    border: 1px solid var(--line-strong);
+    flex-shrink: 0;
+  }
+
+  .concept-meta { flex: 1; min-width: 0; }
+  .concept-meta .cname {
+    font-size: 13px;
+    color: var(--ivory);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .concept-meta .ctime {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--steel);
+  }
+
+  .empty-state {
+    font-size: 12.5px;
+    color: var(--steel);
+    border: 1px dashed var(--line-strong);
+    padding: 18px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand-mark" href="index.html"><span class="dot"></span> The Complication</a>
+    <ul class="nav-links">
+      <li><a href="index.html">History</a></li>
+      <li><a href="brands.html">Brands</a></li>
+      <li><a href="studio.html" aria-current="page">Design Studio</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero wrap">
+  <span class="eyebrow">The Design Studio</span>
+  <h1>Sketch the watch that doesn't exist yet.</h1>
+  <p>A bench for working out an idea: block in the case, lay the indices, rough out the hands. Save concepts as you go, then export the sketch you want to keep.</p>
+</header>
+
+<main class="wrap">
+  <div class="studio">
+
+    <!-- TOOLS -->
+    <div class="panel">
+      <h3>Tools</h3>
+      <div class="tool-group" role="group" aria-label="Drawing tools">
+        <button class="tool-btn active" data-tool="pen"><span class="glyph">✎</span> Pen</button>
+        <button class="tool-btn" data-tool="case"><span class="glyph">○</span> Case (circle)</button>
+        <button class="tool-btn" data-tool="line"><span class="glyph">╱</span> Hand / index</button>
+        <button class="tool-btn" data-tool="rect"><span class="glyph">▭</span> Lug / rect</button>
+        <button class="tool-btn" data-tool="text"><span class="glyph">T</span> Note</button>
+        <button class="tool-btn" data-tool="eraser"><span class="glyph">⌫</span> Eraser</button>
+      </div>
+
+      <h3>Color</h3>
+      <div class="tool-group">
+        <div class="swatches" id="swatches">
+          <span class="swatch active" data-color="#efe9dc" style="background:#efe9dc"></span>
+          <span class="swatch" data-color="#b4924f" style="background:#b4924f"></span>
+          <span class="swatch" data-color="#8b939b" style="background:#8b939b"></span>
+          <span class="swatch" data-color="#4a6357" style="background:#4a6357"></span>
+          <span class="swatch" data-color="#9c3b3b" style="background:#9c3b3b"></span>
+          <span class="swatch" data-color="#0c1116" style="background:#0c1116; border-color:#8b939b"></span>
+        </div>
+      </div>
+
+      <h3>Line weight</h3>
+      <div class="tool-group">
+        <div class="range-row">
+          <input type="range" id="weightRange" min="1" max="12" value="2">
+          <span id="weightVal">2</span>
+        </div>
+      </div>
+
+      <h3>Canvas</h3>
+      <div class="tool-group">
+        <button class="util-btn" id="undoBtn">Undo last stroke</button>
+        <button class="util-btn" id="guideBtn">Toggle case guide</button>
+        <button class="util-btn" id="clearBtn">Clear canvas</button>
+      </div>
+    </div>
+
+    <!-- CANVAS -->
+    <div class="panel canvas-panel">
+      <div class="canvas-toolbar">
+        <span class="eyebrow">Sketch Bench</span>
+        <div class="canvas-actions">
+          <button class="icon-btn" id="saveConceptBtn">Save concept</button>
+          <button class="icon-btn" id="exportBtn">Export PNG</button>
+        </div>
+      </div>
+      <div class="canvas-frame">
+        <canvas id="watchCanvas"></canvas>
+      </div>
+      <p class="canvas-hint">Tip: start with <em>Case</em> for the outer ring, add <em>Hand / index</em> for markers and hands, then switch to <em>Pen</em> to detail the dial freehand.</p>
+    </div>
+
+    <!-- NOTES / SAVED CONCEPTS -->
+    <div class="panel">
+      <h3>Concept details</h3>
+      <div class="field">
+        <label for="conceptName">Name</label>
+        <input type="text" id="conceptName" placeholder="e.g. Meridian Diver 40mm">
+      </div>
+      <div class="field">
+        <label for="conceptNotes">Notes</label>
+        <textarea id="conceptNotes" rows="4" placeholder="Case size, movement, materials, complications..."></textarea>
+      </div>
+
+      <h3>Saved this session</h3>
+      <ul class="concept-list" id="conceptList">
+        <li class="empty-state">No concepts saved yet. Sketch something and click "Save concept."</li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>The Complication — a study of luxury watchmaking.</p>
+    <div class="foot-links">
+      <a href="index.html">History</a>
+      <a href="brands.html">Brands</a>
+      <a href="studio.html">Design Studio</a>
+    </div>
+  </div>
+</footer>
+
+<script src="studio.js"></script>
+</body>
+</html>

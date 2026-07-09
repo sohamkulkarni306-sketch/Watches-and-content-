@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brands &amp; Icons The Complication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-hero {
+    padding: 120px 0 70px;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-hero h1 {
+    font-size: clamp(38px, 5.4vw, 58px);
+    max-width: 720px;
+    line-height: 1.12;
+    margin-top: 16px;
+  }
+  .page-hero p {
+    margin-top: 22px;
+    max-width: 560px;
+    color: var(--ivory-dim);
+    font-size: 16.5px;
+  }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  @media (max-width: 860px) {
+    .brand-grid { grid-template-columns: 1fr; }
+  }
+
+  .brand-card {
+    background: var(--ink);
+    padding: 56px 48px;
+    position: relative;
+    transition: background 0.25s ease;
+  }
+
+  .brand-card:hover { background: var(--ink-2); }
+
+  .brand-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .brand-name {
+    font-size: 30px;
+  }
+
+  .brand-est {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--steel);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    padding-top: 8px;
+  }
+
+  .brand-case {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .brand-case::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 8%;
+    width: 3px; height: 8px;
+    background: var(--gold);
+    transform: translateX(-50%) rotate(20deg);
+    transform-origin: bottom center;
+  }
+  .brand-case::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 2px; height: 12px;
+    background: var(--ivory);
+    transform: translate(-50%,-100%) rotate(70deg);
+    transform-origin: bottom center;
+  }
+
+  .brand-desc {
+    margin-top: 20px;
+    color: var(--ivory-dim);
+    font-size: 15px;
+    max-width: 460px;
+  }
+
+  .icon-watch {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .icon-watch .eyebrow { display: block; }
+
+  .icon-name {
+    margin-top: 10px;
+    font-size: 22px;
+    color: var(--gold-bright);
+  }
+
+  .icon-note {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ivory-dim);
+  }
+
+  .spec-row {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--steel);
+  }
+
+  .spec-row span b { color: var(--ivory); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand-mark" href="index.html"><span class="dot"></span> The Complication</a>
+    <ul class="nav-links">
+      <li><a href="index.html">History</a></li>
+      <li><a href="brands.html" aria-current="page">Brands</a></li>
+      <li><a href="studio.html">Design Studio</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero wrap">
+  <span class="eyebrow">The Houses</span>
+  <h1>Seven manufacturers, and the watch each is remembered for.</h1>
+  <p>Heritage alone doesn't make a house. It's the willingness to be defined by one object. Here's who makes them, and the reference that made them famous.</p>
+</header>
+
+<main class="wrap" style="padding: 0;">
+  <div class="brand-grid">
+
+    <article class="brand-card">
+      <div class="brand-top">
+        <div>
+          <span class="eyebrow">Switzerland</span>
+          <h2 class="brand-name">Rolex</h2>
+        </div>
+        <div class="brand-case" aria-hidden="true"></div>
+      </div>
+      <p class="brand-desc">Founded by Hans Wilsdorf, Rolex pursued precision and durability obsessively the first waterproof case, the first watch to cross the English Channel on a swimmer's wrist. It became the standard against which "reliable" is measured.</p>
+      <span class="brand-est">Est. 1905, London / Geneva</span>
+      <div class="icon-watch">
+        <span class="eyebrow">Signature Model</span>
+        <div class="icon-name">Submariner</div>
+        <p class="icon-note">Launched in 1953 for professional divers, the Submariner set the template every dive watch since has been compared against: rotating bezel, luminous markers, 300m water resistance.</p>
+        <div class="spec-row">
+          <span>Introduced <b>1953</b></span>
+          <span>Movement <b>Automatic</b></span>
+          <span>Water Resist. <b>300m</b></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="brand-card">
+      <div class="brand-top">
+        <div>
+          <span class="eyebrow">Switzerland</span>
+          <h2 class="brand-name">Patek Philippe</h2>
+        </div>
+        <div class="brand-case" aria-hidden="true"></div>
+      </div>
+      <p class="brand-desc">The last independent, family owned major Geneva manufacturer, Patek Philippe is credited with the perpetual calendar wristwatch and the split seconds chronograph. Its watches are heirlooms by design the source of the "next generation" maxim.</p>
+      <span class="brand-est">Est. 1839, Geneva</span>
+      <div class="icon-watch">
+        <span class="eyebrow">Signature Model</span>
+        <div class="icon-name">Nautilus 5711</div>
+        <p class="icon-note">Designed by Gérald Genta in 1976, its porthole-shaped case turned steel once considered a lesser metal into the most sought after material in watchmaking.</p>
+        <div class="spec-row">
+          <span>Introduced <b>1976</b></span>
+          <span>Designer <b>Gérald Genta</b></span>
+          <span>Case <b>Steel</b></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="brand-card">
+      <div class="brand-top">
+        <div>
+          <span class="eyebrow">Switzerland</span>
+          <h2 class="brand-name">Audemars Piguet</h2>
+        </div>
+        <div class="brand-case" aria-hidden="true"></div>
+      </div>
+      <p class="brand-desc">Still controlled by its founding families, Audemars Piguet built its identity on complicated movements in impossibly thin cases, before reinventing the entire luxury sports watch category in one release.</p>
+      <span class="brand-est">Est. 1875, Le Brassus</span>
+      <div class="icon-watch">
+        <span class="eyebrow">Signature Model</span>
+        <div class="icon-name">Royal Oak</div>
+        <p class="icon-note">Also a Gérald Genta design, the 1972 Royal Oak was the first luxury watch in steel with an exposed octagonal bezel and visible screws an industrial look nobody expected to define prestige.</p>
+        <div class="spec-row">
+          <span>Introduced <b>1972</b></span>
+          <span>Bezel <b>Octagonal</b></span>
+          <span>Screws <b>Hexagonal</b></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="brand-card">
+      <div class="brand-top">
+        <div>
+          <span class="eyebrow">Switzerland</span>
+          <h2 class="brand-name">Omega</h2>
+        </div>
+        <div class="brand-case" aria-hidden="true"></div>
+      </div>
+      <p class="brand-desc">Omega built its name on precision certifications and endurance testing, which is precisely why NASA chose it for manned spaceflight a single qualification test turned one reference into a cultural icon.</p>
+      <span class="brand-est">Est. 1848, Biel/Bienne</span>
+      <div class="icon-watch">
+        <span class="eyebrow">Signature Model</span>
+        <div class="icon-name">Speedmaster Professional</div>
+        <p class="icon-note">Worn by Buzz Aldrin on the lunar surface in 1969 after NASA testing, the "Moonwatch" remains mechanically close to its 1957 original a manual chronograph built to survive vacuum and vibration.</p>
+        <div class="spec-row">
+          <span>NASA Qualified <b>1965</b></span>
+          <span>Movement <b>Manual</b></span>
+          <span>Nickname <b>Moonwatch</b></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="brand-card">
+      <div class="brand-top">
+        <div>
+          <span class="eyebrow">Switzerland</span>
+          <h2 class="brand-name">Vacheron Constantin</h2>
+        </div>
+        <div class="brand-case" aria-hidden="true"></div>
+      </div>
+      <p class="brand-desc">The oldest continuously operating watch manufacturer in the world, Vacheron Constantin has kept production deliberately small, favoring hand-finishing and the Geneva Seal over volume.</p>
+      <span class="brand-est">Est. 1755, Geneva</span>
+      <div class="icon-watch">
+        <span class="eyebrow">Signature Model</span>
+        <div class="icon-name">Overseas</div>
+        <p class="icon-note">A travel oriented sports watch with an interchangeable strap system that swaps between steel bracelet, leather, and rubber without tools — engineered for a life spent moving between climates.</p>
+        <div class="spec-row">
+          <span>Category <b>Sports/Travel</b></span>
+          <span>Strap <b>Interchangeable</b></span>
+          <span>Certification <b>Geneva Seal</b></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="brand-card">
+      <div class="brand-top">
+        <div>
+          <span class="eyebrow">France / Switzerland</span>
+          <h2 class="brand-name">Cartier</h2>
+        </div>
+        <div class="brand-case" aria-hidden="true"></div>
+      </div>
+      <p class="brand-desc">Cartier approached watchmaking as a jeweler first, treating the case as a form to be sculpted rather than a container for a movement which is how it produced some of the most recognized silhouettes in the industry.</p>
+      <span class="brand-est">Est. 1847, Paris</span>
+      <div class="icon-watch">
+        <span class="eyebrow">Signature Model</span>
+        <div class="icon-name">Santos</div>
+        <p class="icon-note">Built in 1904 for aviator Alberto Santos-Dumont, the Santos is widely credited as the first purpose built men's wristwatch, defined by its exposed screws and squared bezel.</p>
+        <div class="spec-row">
+          <span>Introduced <b>1904</b></span>
+          <span>Client <b>Santos-Dumont</b></span>
+          <span>Shape <b>Square</b></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="brand-card">
+      <div class="brand-top">
+        <div>
+          <span class="eyebrow">Switzerland</span>
+          <h2 class="brand-name">Jaeger-LeCoultre</h2>
+        </div>
+        <div class="brand-case" aria-hidden="true"></div>
+      </div>
+      <p class="brand-desc">Known within the industry as "the watchmaker's watchmaker," Jaeger LeCoultre has supplied movements to many of the houses on this page, while also building some of the most mechanically inventive watches under its own name.</p>
+      <span class="brand-est">Est. 1833, Le Sentier</span>
+      <div class="icon-watch">
+        <span class="eyebrow">Signature Model</span>
+        <div class="icon-name">Reverso</div>
+        <p class="icon-note">Created in 1931 for polo players who cracked their watch glass mid-match, the Reverso's case flips in its cradle to protect the dial a mechanical solution that became a permanent design language.</p>
+        <div class="spec-row">
+          <span>Introduced <b>1931</b></span>
+          <span>Case <b>Reversible</b></span>
+          <span>Origin <b>Polo, India</b></span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="section" style="text-align:center;">
+    <span class="eyebrow">Your Turn</span>
+    <h2 style="font-size:36px; margin-top:14px;">Design something worth naming.</h2>
+    <p style="color:var(--ivory-dim); max-width:520px; margin:16px auto 30px;">Every icon above began as a sketch. Sketch your own in the design studio.</p>
+    <a class="btn solid" href="studio.html">Open the Design Studio →</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>The Complication a study of luxury watchmaking.</p>
+    <div class="foot-links">
+      <a href="index.html">History</a>
+      <a href="brands.html">Brands</a>
+      <a href="studio.html">Design Studio</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</htm>
